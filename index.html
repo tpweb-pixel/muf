@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Alex Morgan - Creative Designer Portfolio | UI/UX Design & Branding</title>
+    <meta name="description" content="Creative designer specializing in UI/UX design, branding, and digital experiences. View my portfolio of innovative design projects and let's create something amazing together.">
+    <meta name="keywords" content="creative designer, UI/UX design, branding, web design, portfolio, digital design">
+    <meta name="author" content="Alex Morgan">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Alex Morgan - Creative Designer Portfolio">
+    <meta property="og:description" content="Creative designer specializing in UI/UX design, branding, and digital experiences.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com">
+    <meta property="og:image" content="https://yourwebsite.com/og-image.jpg">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Morgan - Creative Designer Portfolio">
+    <meta name="twitter:description" content="Creative designer specializing in UI/UX design, branding, and digital experiences.">
+    <meta name="twitter:image" content="https://yourwebsite.com/twitter-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Preconnect to External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================
+           DESIGN TOKENS & CSS VARIABLES
+           =================================== */
+
+        :root {
+            /* Primary Palette - Deep Indigo to Electric Purple */
+            --color-primary-900: #1a0b2e;
+            --color-primary-800: #2d1654;
+            --color-primary-700: #3f2175;
+            --color-primary-600: #5b2c91;
+            --color-primary-500: #7c3aed;
+            --color-primary-400: #9f67ff;
+            --color-primary-300: #b794f6;
+            --color-primary-200: #d4b9ff;
+            --color-primary-100: #ede9fe;
+
+            /* Secondary Palette - Vibrant Cyan to Aqua */
+            --color-secondary-900: #042f2e;
+            --color-secondary-800: #06544e;
+            --color-secondary-700: #0d7377;
+            --color-secondary-600: #0891b2;
+            --color-secondary-500: #06b6d4;
+            --color-secondary-400: #22d3ee;
+            --color-secondary-300: #67e8f9;
+            --color-secondary-200: #a5f3fc;
+            --color-secondary-100: #e0f7fa;
+
+            /* Accent Palette - Hot Pink to Coral */
+            --color-accent-900: #831843;
+            --color-accent-800: #9f1239;
+            --color-accent-700: #be123c;
+            --color-accent-600: #e11d48;
+            --color-accent-500: #f43f5e;
+            --color-accent-400: #fb7185;
+            --color-accent-300: #fda4af;
+            --color-accent-200: #fecdd3;
+            --color-accent-100: #ffe4e6;
+
+            /* Neutral Palette - Cool Grays */
+            --color-neutral-900: #0f172a;
+            --color-neutral-800: #1e293b;
+            --color-neutral-700: #334155;
+            --color-neutral-600: #475569;
+            --color-neutral-500: #64748b;
+            --color-neutral-400: #94a3b8;
+            --color-neutral-300: #cbd5e1;
+            --color-neutral-200: #e2e8f0;
+            --color-neutral-100: #f1f5f9;
+            --color-neutral-50: #f8fafc;
+
+            /* Semantic Color Assignments */
+            --bg-primary: var(--color-neutral-50);
+            --bg-secondary: #ffffff;
+            --bg-tertiary: var(--color-neutral-100);
+            --text-primary: var(--color-neutral-900);
+            --text-secondary: var(--color-neutral-600);
+            --text-tertiary: var(--color-neutral-500);
+            --border-color: var(--color-neutral-200);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+
+            /* Spacing Scale (8px base) */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+
+            /* Typography Scale */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.563rem;
+            --text-3xl: 1.953rem;
+            --text-4xl: 2.441rem;
+            --text-5xl: 3.052rem;
+            --text-6xl: 3.815rem;
+
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Z-index Scale */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal-backdrop: 1040;
+            --z-modal: 1050;
+            --z-popover: 1060;
+            --z-tooltip: 1070;
+        }
+
+        /* Dark Mode Support */
+        [data-theme="dark"] {
+            --bg-primary: var(--color-neutral-900);
+            --bg-secondary: var(--color-neutral-800);
+            --bg-tertiary: var(--color-neutral-700);
+            --text-primary: var(--color-neutral-50);
+            --text-secondary: var(--color-neutral-300);
+            --text-tertiary: var(--color-neutral-400);
+            --border-color: var(--color-neutral-700);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===================================
+           BASE STYLES & RESET
+           =================================== */
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-base), color var(--transition-base);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===================================
+           CUSTOM CURSOR SYSTEM
+           =================================== */
+
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-primary-500);
+            border-radius: var(--radius-full);
+            pointer-events: none;
+            z-index: var(--z-tooltip);
+            transform: translate(-50%, -50%);
+            transition: width var(--transition-fast),
+                        height var(--transition-fast),
+                        border-color var(--transition-fast),
+                        background-color var(--transition-fast);
+            will-change: transform;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent-500);
+            border-radius: var(--radius-full);
+            pointer-events: none;
+            z-index: calc(var(--z-tooltip) - 1);
+            transform: translate(-50%, -50%);
+            transition: transform var(--transition-slow);
+            will-change: transform;
+        }
+
+        body.cursor-hover .cursor {
+            width: 50px;
+            height: 50px;
+            background: rgba(124, 58, 237, 0.1);
+            border-color: var(--color-secondary-400);
+        }
+
+        /* Hide custom cursor on mobile and respect accessibility */
+        @media (hover: none) and (pointer: coarse) {
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+        }
+
+        /* ===================================
+           ACCESSIBILITY - REDUCED MOTION
+           =================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto !important;
+            }
+
+            .cursor,
+            .cursor-follower {
+                display: none;
+            }
+        }
+
+        /* ===================================
+           FOCUS STYLES FOR ACCESSIBILITY
+           =================================== */
+
+        *:focus-visible {
+            outline: 3px solid var(--color-primary-500);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--color-primary-500);
+            outline-offset: 3px;
+        }
+
+        /* Screen Reader Only */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .sr-only:focus-visible {
+            position: static;
+            width: auto;
+            height: auto;
+            padding: var(--space-4);
+            margin: 0;
+            overflow: visible;
+            clip: auto;
+            white-space: normal;
+            background: var(--color-primary-500);
+            color: white;
+            z-index: var(--z-tooltip);
+            border-radius: var(--radius-md);
+        }
+
+        /* ===================================
+           NAVIGATION
+           =================================== */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: var(--z-fixed);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all var(--transition-base);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-4) var(--space-8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: var(--text-2xl);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: opacity var(--transition-base);
+        }
+
+        .navbar-brand:hover {
+            opacity: 0.8;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            list-style: none;
+        }
+
+        .navbar-link {
+            padding: var(--space-3) var(--space-4);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: var(--text-base);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .navbar-link:hover,
+        .navbar-link.active {
+            color: var(--color-primary-500);
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        .navbar-cta {
+            margin-left: var(--space-4);
+            padding: var(--space-3) var(--space-6);
+            background: var(--color-primary-500);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-base);
+        }
+
+        .navbar-cta:hover {
+            background: var(--color-primary-600);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: var(--space-2);
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .navbar-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .navbar-menu {
+                position: fixed;
+                top: 73px;
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                align-items: stretch;
+                padding: var(--space-4);
+                gap: var(--space-2);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all var(--transition-base);
+            }
+
+            .navbar-menu.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .navbar-link {
+                display: block;
+                text-align: left;
+            }
+
+            .navbar-cta {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .navbar-toggle {
+                display: block;
+            }
+        }
+
+        /* ===================================
+           HERO SECTION
+           =================================== */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, rgba(124, 58, 237, 0.05) 100%);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-8);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: var(--color-primary-500);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: var(--space-4);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--space-6);
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto var(--space-8);
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--text-base);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--color-primary-500);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-600);
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary-500);
+            color: var(--color-primary-500);
+            box-shadow: 0 8px 24px var(--shadow-color);
+        }
+
+        /* Decorative Elements */
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-bg-shapes::before,
+        .hero-bg-shapes::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .hero-bg-shapes::before {
+            top: -300px;
+            right: -200px;
+            background: var(--color-primary-200);
+        }
+
+        .hero-bg-shapes::after {
+            bottom: -300px;
+            left: -200px;
+            background: var(--color-secondary-200);
+        }
+
+        /* ===================================
+           SECTIONS
+           =================================== */
+
+        .section {
+            padding: var(--space-20) var(--space-8);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-16);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: var(--space-4);
+        }
+
+        .section-title .gradient-text {
+            background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary-500), var(--color-secondary-500));
+            margin: 0 auto var(--space-6);
+            border-radius: var(--radius-full);
+        }
+
+        .section-description {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===================================
+           MASONRY GRID (Projects)
+           =================================== */
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-8);
+            padding: var(--space-4);
+        }
+
+        .project-card {
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .project-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+        }
+
+        .project-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .project-card:hover .project-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--space-6);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-3);
+            align-self: flex-start;
+        }
+
+        .project-title {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-2);
+        }
+
+        .project-description {
+            font-size: var(--text-sm);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .project-content {
+            padding: var(--space-6);
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        /* ===================================
+           LIGHTBOX
+           =================================== */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: var(--z-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-base), visibility var(--transition-base);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            transform: scale(0.9);
+            transition: transform var(--transition-base);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 100px rgba(124, 58, 237, 0.3);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(124, 58, 237, 0.3);
+            border-color: var(--color-primary-400);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: var(--color-accent-500);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===================================
+           CONTACT FORM
+           =================================== */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-12);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--space-4);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-base);
+            font-family: inherit;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: all var(--transition-base);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary-500);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(6, 182, 212, 0.1));
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(124, 58, 237, 0.2);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-primary-500);
+        }
+
+        /* ===================================
+           FOOTER
+           =================================== */
+
+        .footer {
+            background: var(--color-neutral-900);
+            color: var(--color-neutral-300);
+            padding: var(--space-12) var(--space-8);
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--color-neutral-300);
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+           =================================== */
+
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: var(--space-12) var(--space-4);
+            }
+
+            .masonry-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+        /* ===================================
+           UTILITY CLASSES
+           =================================== */
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="sr-only">Skip to main content</a>
+
+    <!-- Custom Cursor Elements (Desktop Only) -->
+    <div class="cursor" role="presentation" aria-hidden="true"></div>
+    <div class="cursor-follower" role="presentation" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-container">
+            <a href="#hero" class="navbar-brand" aria-label="Home">AM</a>
+
+            <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+                <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg class="close-icon" style="display: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <ul class="navbar-menu" id="navbar-menu">
+                <li><a href="#about" class="navbar-link" data-section="about">About</a></li>
+                <li><a href="#projects" class="navbar-link" data-section="projects">Projects</a></li>
+                <li><a href="#contact" class="navbar-link" data-section="contact">Contact</a></li>
+                <li><a href="#contact" class="navbar-cta">Let's Talk</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-bg-shapes" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-subtitle">Creative Designer & Visual Storyteller</p>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Alex Morgan</span>
+                </h1>
+                <p class="hero-description">
+                    I craft beautiful digital experiences that blend creativity with functionality,
+                    turning ideas into engaging visual narratives that resonate with audiences.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        View My Work
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (CUSTOMIZATION POINT: Replace with your bio) -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                    <div class="section-divider" aria-hidden="true"></div>
+                    <p class="section-description">
+                        With over 5 years of experience in digital design, I specialize in creating
+                        intuitive user interfaces and compelling brand identities that resonate with audiences.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (CUSTOMIZATION POINT: Add your projects) -->
+        <section id="projects" class="section" style="background: var(--bg-tertiary);">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+                    <div class="section-divider" aria-hidden="true"></div>
+                    <p class="section-description">
+                        A selection of my recent work spanning UI/UX design, branding, and digital experiences
+                    </p>
+                </div>
+
+                <div class="masonry-grid" id="projectsGrid">
+                    <!-- Projects will be dynamically rendered here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (CUSTOMIZATION POINT: Update contact information) -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
+                    <div class="section-divider" aria-hidden="true"></div>
+                    <p class="section-description">
+                        Have a project in mind? Let's discuss how we can bring your vision to life.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <form class="contact-form" id="contactForm" aria-label="Contact form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name <span aria-label="required">*</span></label>
+                            <input type="text" id="name" name="name" class="form-input" required aria-required="true" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address <span aria-label="required">*</span></label>
+                            <input type="email" id="email" name="email" class="form-input" required aria-required="true" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Inquiry">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message <span aria-label="required">*</span></label>
+                            <textarea id="message" name="message" class="form-textarea" required aria-required="true" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Contact Information -->
+                    <div class="contact-info">
+                        <h3 style="font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-6);">Get in Touch</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-8); line-height: 1.7;">
+                            I'm always interested in hearing about new projects and opportunities.
+                            Whether you have a question or just want to say hi, feel free to reach out!
+                        </p>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: var(--space-1);">Email</p>
+                                <a href="mailto:alex@example.com" style="color: var(--text-secondary);">alex@example.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: var(--space-1);">Location</p>
+                                <p style="color: var(--text-secondary);">San Francisco, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Alex Morgan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+            <span aria-hidden="true">&#8249;</span>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+            <span aria-hidden="true">&#8250;</span>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-image" id="lightboxImage">
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 12</div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===================================
+        // CONFIGURATION & DATA
+        // ===================================
+
+        // CUSTOMIZATION POINT: Replace with your actual project data
+        const PROJECTS = [
+            {
+                id: 1,
+                title: 'Brand Identity Design',
+                category: 'Branding',
+                description: 'Complete brand identity system including logo, color palette, and brand guidelines.',
+                image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop',
+                year: '2024'
+            },
+            {
+                id: 2,
+                title: 'E-commerce Platform',
+                category: 'UI/UX',
+                description: 'User-centered redesign focusing on conversion optimization.',
+                image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop',
+                year: '2024'
+            },
+            {
+                id: 3,
+                title: 'Mobile App Interface',
+                category: 'UI/UX',
+                description: 'Intuitive mobile experience with modern design patterns.',
+                image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop',
+                year: '2024'
+            },
+            {
+                id: 4,
+                title: 'Product Photography',
+                category: 'Photography',
+                description: 'Professional product photography for e-commerce.',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&h=600&fit=crop',
+                year: '2024'
+            },
+            {
+                id: 5,
+                title: 'Typography Poster',
+                category: 'Print Design',
+                description: 'Experimental typography exploration for print.',
+                image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&h=600&fit=crop',
+                year: '2023'
+            },
+            {
+                id: 6,
+                title: 'Dashboard Design',
+                category: 'UI/UX',
+                description: 'Data visualization dashboard for analytics platform.',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
+                year: '2023'
+            }
+        ];
+
+        // ===================================
+        // UTILITY FUNCTIONS
+        // ===================================
+
+        // Throttle function for performance optimization
+        function throttle(func, limit) {
+            let inThrottle;
+            return function(...args) {
+                if (!inThrottle) {
+                    func.apply(this, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+
+        // Debounce function for resize events
+        function debounce(func, delay) {
+            let timeoutId;
+            return function(...args) {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+        // Check if user prefers reduced motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Check if device has fine pointer (desktop)
+        const hasFinePo inter = window.matchMedia('(pointer: fine)').matches;
+
+        // ===================================
+        // CUSTOM CURSOR
+        // ===================================
+
+        class CustomCursor {
+            constructor() {
+                if (!hasFinePo inter || prefersReducedMotion) return;
+
+                this.cursor = document.querySelector('.cursor');
+                this.follower = document.querySelector('.cursor-follower');
+                this.cursorX = 0;
+                this.cursorY = 0;
+                this.currentX = 0;
+                this.currentY = 0;
+                this.followerX = 0;
+                this.followerY = 0;
+
+                this.init();
+            }
+
+            init() {
+                if (!this.cursor || !this.follower) return;
+
+                // Track mouse position
+                document.addEventListener('mousemove', (e) => {
+                    this.cursorX = e.clientX;
+                    this.cursorY = e.clientY;
+                });
+
+                // Animate cursor with RAF
+                this.animateCursor();
+
+                // Add hover effects
+                this.addHoverEffects();
+            }
+
+            animateCursor() {
+                const ease = 0.15;
+                const followerEase = 0.1;
+
+                // Main cursor
+                this.currentX += (this.cursorX - this.currentX) * ease;
+                this.currentY += (this.cursorY - this.currentY) * ease;
+
+                // Follower
+                this.followerX += (this.cursorX - this.followerX) * followerEase;
+                this.followerY += (this.cursorY - this.followerY) * followerEase;
+
+                // Use transform for better performance
+                if (this.cursor) {
+                    this.cursor.style.transform = `translate(${this.currentX}px, ${this.currentY}px) translate(-50%, -50%)`;
+                }
+                if (this.follower) {
+                    this.follower.style.transform = `translate(${this.followerX}px, ${this.followerY}px) translate(-50%, -50%)`;
+                }
+
+                requestAnimationFrame(() => this.animateCursor());
+            }
+
+            addHoverEffects() {
+                const hoverElements = document.querySelectorAll('a, button, .project-card');
+
+                hoverElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        document.body.classList.add('cursor-hover');
+                    });
+
+                    el.addEventListener('mouseleave', () => {
+                        document.body.classList.remove('cursor-hover');
+                    });
+                });
+            }
+        }
+
+        // ===================================
+        // NAVIGATION
+        // ===================================
+
+        class Navigation {
+            constructor() {
+                this.navbar = document.querySelector('.navbar');
+                this.toggle = document.querySelector('.navbar-toggle');
+                this.menu = document.getElementById('navbar-menu');
+                this.links = document.querySelectorAll('.navbar-link');
+                this.menuIcon = document.querySelector('.menu-icon');
+                this.closeIcon = document.querySelector('.close-icon');
+
+                this.init();
+            }
+
+            init() {
+                // Mobile menu toggle
+                if (this.toggle) {
+                    this.toggle.addEventListener('click', () => this.toggleMenu());
+                }
+
+                // Close menu when clicking links
+                this.links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 768) {
+                            this.closeMenu();
+                        }
+                    });
+                });
+
+                // Scroll effects
+                window.addEventListener('scroll', throttle(() => {
+                    this.handleScroll();
+                    this.updateActiveLink();
+                }, 100));
+
+                // Close menu on ESC key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.menu.classList.contains('active')) {
+                        this.closeMenu();
+                        this.toggle.focus();
+                    }
+                });
+
+                // Smooth scroll
+                this.setupSmoothScroll();
+            }
+
+            toggleMenu() {
+                const isExpanded = this.toggle.getAttribute('aria-expanded') === 'true';
+                this.toggle.setAttribute('aria-expanded', !isExpanded);
+                this.menu.classList.toggle('active');
+                this.menuIcon.style.display = isExpanded ? 'block' : 'none';
+                this.closeIcon.style.display = isExpanded ? 'none' : 'block';
+            }
+
+            closeMenu() {
+                this.menu.classList.remove('active');
+                this.toggle.setAttribute('aria-expanded', 'false');
+                this.menuIcon.style.display = 'block';
+                this.closeIcon.style.display = 'none';
+            }
+
+            handleScroll() {
+                if (window.scrollY > 50) {
+                    this.navbar.classList.add('scrolled');
+                } else {
+                    this.navbar.classList.remove('scrolled');
+                }
+            }
+
+            updateActiveLink() {
+                const sections = document.querySelectorAll('section[id]');
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    if (window.scrollY >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                this.links.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            setupSmoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        const href = this.getAttribute('href');
+                        if (href === '#') return;
+
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                            const targetPosition = target.offsetTop - navbarHeight;
+
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // ===================================
+        // PROJECTS GRID
+        // ===================================
+
+        class ProjectsGrid {
+            constructor(container, projects) {
+                this.container = container;
+                this.projects = projects;
+                this.init();
+            }
+
+            init() {
+                this.renderProjects();
+                this.setupObserver();
+            }
+
+            renderProjects() {
+                if (!this.container) return;
+
+                this.container.innerHTML = '';
+
+                this.projects.forEach((project, index) => {
+                    const card = this.createProjectCard(project, index);
+                    this.container.appendChild(card);
+                });
+            }
+
+            createProjectCard(project, index) {
+                const card = document.createElement('article');
+                card.className = 'project-card fade-in';
+                card.setAttribute('data-project-id', project.id);
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', `View ${project.title} project`);
+
+                card.innerHTML = `
+                    <div class="project-thumbnail">
+                        <img src="${project.image}" alt="${project.title}" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">${project.category}</span>
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-description">${project.description}</p>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span>${project.year}</span>
+                            <span>•</span>
+                            <span>${project.category}</span>
+                        </div>
+                    </div>
+                `;
+
+                // Open lightbox on click
+                card.addEventListener('click', () => {
+                    if (window.lightbox) {
+                        window.lightbox.open(index);
+                    }
+                });
+
+                // Keyboard accessibility
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        if (window.lightbox) {
+                            window.lightbox.open(index);
+                        }
+                    }
+                });
+
+                return card;
+            }
+
+            setupObserver() {
+                const options = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, options);
+
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        }
+
+        // ===================================
+        // LIGHTBOX
+        // ===================================
+
+        class Lightbox {
+            constructor(projects) {
+                this.projects = projects;
+                this.currentIndex = 0;
+                this.lightbox = document.getElementById('lightbox');
+                this.image = document.getElementById('lightboxImage');
+                this.counter = document.getElementById('lightboxCounter');
+                this.closeBtn = document.getElementById('lightboxClose');
+                this.prevBtn = document.getElementById('lightboxPrev');
+                this.nextBtn = document.getElementById('lightboxNext');
+
+                this.init();
+            }
+
+            init() {
+                // Close button
+                if (this.closeBtn) {
+                    this.closeBtn.addEventListener('click', () => this.close());
+                }
+
+                // Navigation buttons
+                if (this.prevBtn) {
+                    this.prevBtn.addEventListener('click', () => this.prev());
+                }
+                if (this.nextBtn) {
+                    this.nextBtn.addEventListener('click', () => this.next());
+                }
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (!this.lightbox.classList.contains('active')) return;
+
+                    if (e.key === 'Escape') this.close();
+                    if (e.key === 'ArrowLeft') this.prev();
+                    if (e.key === 'ArrowRight') this.next();
+                });
+
+                // Click outside to close
+                this.lightbox.addEventListener('click', (e) => {
+                    if (e.target === this.lightbox) {
+                        this.close();
+                    }
+                });
+
+                // Touch swipe support
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                this.lightbox.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+
+                this.lightbox.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    const threshold = 50;
+
+                    if (Math.abs(diff) > threshold) {
+                        if (diff > 0) {
+                            this.next();
+                        } else {
+                            this.prev();
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            open(index) {
+                this.currentIndex = index;
+                this.updateImage();
+                this.lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                // Focus on close button for accessibility
+                setTimeout(() => {
+                    this.closeBtn.focus();
+                }, 100);
+            }
+
+            close() {
+                this.lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            next() {
+                this.currentIndex = (this.currentIndex + 1) % this.projects.length;
+                this.updateImage();
+            }
+
+            prev() {
+                this.currentIndex = (this.currentIndex - 1 + this.projects.length) % this.projects.length;
+                this.updateImage();
+            }
+
+            updateImage() {
+                const project = this.projects[this.currentIndex];
+
+                // Smooth transition
+                this.image.style.opacity = '0';
+
+                setTimeout(() => {
+                    this.image.src = project.image;
+                    this.image.alt = `${project.title} - ${project.description}`;
+                    this.counter.textContent = `${this.currentIndex + 1} / ${this.projects.length}`;
+                    this.image.style.opacity = '1';
+                }, 150);
+            }
+        }
+
+        // ===================================
+        // CONTACT FORM
+        // ===================================
+
+        class ContactForm {
+            constructor(formElement) {
+                this.form = formElement;
+                this.init();
+            }
+
+            init() {
+                if (!this.form) return;
+
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmit(e);
+                });
+            }
+
+            handleSubmit(e) {
+                const formData = new FormData(this.form);
+                const data = Object.fromEntries(formData);
+
+                // CUSTOMIZATION POINT: Implement your form submission logic here
+                // For example: send to backend API, email service, etc.
+                console.log('Form submitted:', data);
+
+                // Show success message
+                alert('Thank you for your message! I will get back to you soon.');
+
+                // Reset form
+                this.form.reset();
+            }
+        }
+
+        // ===================================
+        // INITIALIZATION
+        // ===================================
+
+        function initializeApp() {
+            // Custom cursor (desktop only)
+            new CustomCursor();
+
+            // Navigation
+            new Navigation();
+
+            // Projects grid
+            const projectsGrid = document.getElementById('projectsGrid');
+            if (projectsGrid) {
+                new ProjectsGrid(projectsGrid, PROJECTS);
+            }
+
+            // Lightbox
+            window.lightbox = new Lightbox(PROJECTS);
+
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                new ContactForm(contactForm);
+            }
+
+            // Preload images for better performance
+            PROJECTS.forEach(project => {
+                const img = new Image();
+                img.src = project.image;
+            });
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+    </script>
+</body>
+</html>
